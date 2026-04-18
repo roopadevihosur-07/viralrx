@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  color: #1D1D1F;
+  font-family: "Inter Tight", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: #F2F2F7;
+}
+
+.font-display { font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 50, "WONK" 1; }
+.font-mono    { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.font-ui      { font-family: "Inter Tight", system-ui, sans-serif; }
+
+/* ── Mesh gradient background ── */
+.mesh-bg {
+  background:
+    radial-gradient(ellipse at 12% 38%, rgba(120, 119, 198, 0.18) 0%, transparent 52%),
+    radial-gradient(ellipse at 88% 12%, rgba(255, 93,  54,  0.10) 0%, transparent 48%),
+    radial-gradient(ellipse at 68% 82%, rgba(80,  170, 255, 0.12) 0%, transparent 52%),
+    radial-gradient(ellipse at 42% 65%, rgba(200, 120, 255, 0.07) 0%, transparent 48%),
+    #F2F2F7;
+  background-attachment: fixed;
+}
+
+/* ── Glass layers ── */
+.glass {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.glass-dark {
+  background: rgba(10, 10, 18, 0.84);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.22);
+}
+
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.40);
+}
+
+.glass-accent {
+  background: rgba(255, 93, 54, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 130, 90, 0.45);
+  box-shadow: 0 8px 24px rgba(255, 93, 54, 0.28);
+}
+
+/* ── Input style ── */
+.glass-input {
+  width: 100%;
+  font-family: "Inter Tight", system-ui;
+  font-size: 14px;
+  color: #1D1D1F;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 12px;
+  padding: 11px 14px;
+  transition: all 0.2s ease;
+  outline: none;
+}
+.glass-input:focus {
+  border-color: rgba(255, 93, 54, 0.55);
+  background: rgba(255, 255, 255, 0.80);
+  box-shadow: 0 0 0 3px rgba(255, 93, 54, 0.12);
+}
+.glass-input::placeholder { color: #AEAEB2; }
+select.glass-input        { cursor: pointer; }
+
+/* ── Animations ── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 93, 54, 0.22) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1;   transform: scale(1);    }
+  50%      { opacity: 0.4; transform: scale(0.85); }
+}
+.pulse-dot { animation: pulseDot 1.4s ease-in-out infinite; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+.slide-up { animation: slideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.fade-in { animation: fadeIn 0.35s ease-out both; }
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 93, 54, 0.0); }
+  50%      { box-shadow: 0 0 0 6px rgba(255, 93, 54, 0.12); }
+}
+.glow-pulse { animation: glowPulse 2s ease-in-out infinite; }
