@@ -1,4 +1,4 @@
-# viralRx
+# Founders.FYI
 
 **A GTM agent for new founders.** Tell it your industry, audience, and value prop. It scrapes the posts already winning in your niche (via Apify), reads them through clone audiences (via Minds AI), and hands back a personalised 4-week LinkedIn playbook.
 
