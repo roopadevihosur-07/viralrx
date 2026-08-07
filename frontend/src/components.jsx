@@ -12,7 +12,7 @@ export function Nav() {
             <Flame className="w-4 h-4 text-white" strokeWidth={2.5} />
           </div>
           <span className="font-display text-xl font-semibold tracking-tight text-[#1D1D1F]">
-            viral<span className="italic font-light">Rx</span>
+            Founder<span className="italic font-light">.FYI</span>
           </span>
           <span className="font-mono text-[9px] text-[#8E8E93] ml-0.5 uppercase tracking-widest hidden sm:inline glass-subtle px-2 py-0.5 rounded-full">
             v0.1
@@ -82,7 +82,7 @@ export function Footer() {
     <footer className="mt-20">
       <div className="glass-subtle border-t border-white/30">
         <div className="max-w-[1200px] mx-auto px-6 py-7 flex items-center justify-between flex-wrap gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E8E93]">
-          <div>viralRx · Marketing Agents Hackathon · EF SF</div>
+          <div>Founder.FYI · Marketing Agents Hackathon · EF SF</div>
           <div className="flex items-center gap-3 flex-wrap">
             <span>Apify</span>
             <span className="text-[#FF5D36]">●</span>

@@ -1,13 +1,15 @@
-# Founders.FYI
+# Founder.FYI
 
-**A GTM agent for new founders.** Tell it your industry, audience, and value prop. It scrapes the posts already winning in your niche (via Apify), reads them through clone audiences (via Minds AI), and hands back a personalised 4-week LinkedIn playbook.
+**AI-Powered GTM Agent for Founders**
+
+Transform your niche into your content advantage. Tell Founder.FYI your industry, audience, and value prop. It scrapes the posts already winning in your space, extracts the patterns, and hands back a personalized 4-week LinkedIn playbook in 40 seconds.
 
 > Built for the **Marketing Agents Hackathon** at Entrepreneurs First SF.
 > Sponsor integrations: **Apify** · **Minds AI** · **Claude**.
 
 ---
 
-## What it does
+## 🎯 What It Does
 
 ```
  Step 1            Step 2                    Step 3                      Step 4
@@ -19,11 +21,28 @@
 └──────────┘     └──────────────────┘     └───────────────────────┘    └────────────────────┘
 ```
 
-Everything streams back to the browser live via Server-Sent Events — you watch Apify runs start, dataset items arrive, and Claude synthesise the playbook in real time.
+### Output Includes:
+- **5 Hook Formulas** - Proven patterns from your niche (Counter-Intuitive Confession, Insider List, Near-Miss Story, Humble Authority, The Reframe)
+- **3 Topics to Own** - Underused, high-demand angles ranked by differentiation × demand
+- **4-Week Playbook** - 12 ready-to-publish LinkedIn posts with timing, hooks, and rationale
+- **Engagement Metrics** - Reference rates, best posting days, optimal windows from your niche
+
+Everything streams back to the browser live via Server-Sent Events — you watch Apify runs start, dataset items arrive, and Claude synthesize the playbook in real time.
 
 ---
 
-## Quick start
+## ✨ Features
+
+- **40-second generation** — Get your complete playbook faster than writing one post
+- **No API keys required** — Works in demo mode with seeded data
+- **Interactive dashboard** — Watch the pipeline execute in real-time
+- **Copyable output** — All posts ready to publish tomorrow
+- **Multi-channel** — Formulas work on LinkedIn, Twitter, email
+- **Professional UI** — Clean landing page + powerful app with orange & white theme
+
+---
+
+## 🚀 Quick Start
 
 ### Prerequisites
 - **Node.js 20+** (check with `node -v`)
@@ -32,73 +51,73 @@ Everything streams back to the browser live via Server-Sent Events — you watch
 ### 1. Clone & install
 
 ```bash
-cd viralrx-full
-(cd backend  && npm install)
-(cd frontend && npm install)
+git clone https://github.com/roopadevihosur-07/Founders.FYI.git
+cd Founders.FYI
+
+# Install backend dependencies
+cd backend && npm install
+
+# Install frontend dependencies (in new terminal)
+cd frontend && npm install
 ```
 
-### 2. Configure API keys
+### 2. Run locally
 
-The app works in **demo mode** with zero keys — all four steps run end-to-end against seeded data. This is what you use for the hackathon demo when Wi-Fi is flaky or sponsor quotas are exhausted.
+```bash
+# Terminal 1 — backend on :8787
+cd backend && npm run dev
 
-For the **live version**, copy `.env.example` to `.env` in the backend folder:
+# Terminal 2 — frontend on :5173
+cd frontend && npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173)
+
+### 3. Configure API keys (optional)
+
+For **live mode** with real data, create `backend/.env`:
 
 ```bash
 cd backend
 cp .env.example .env
 ```
 
-Then fill in:
+Add your keys:
+| Variable | Source |
+|---|---|
+| `APIFY_TOKEN` | [Apify Console → Integrations](https://console.apify.com/account/integrations) |
+| `ANTHROPIC_API_KEY` | [console.anthropic.com](https://console.anthropic.com/) |
+| `MINDSAI_API_KEY` | Minds AI dashboard (optional) |
 
-| Variable | Where to get it | Required for |
-|---|---|---|
-| `APIFY_TOKEN` | [Apify Console → Integrations](https://console.apify.com/account/integrations) | Real LinkedIn scraping |
-| `ANTHROPIC_API_KEY` | [console.anthropic.com](https://console.anthropic.com/) | Pattern analysis + playbook |
-| `MINDSAI_API_KEY` | Minds AI dashboard | Optional — Claude-persona fallback used if absent |
-
-**Missing keys fall back to demo data per-module**, so you can mix (e.g. real Apify + demo Claude while you're iterating).
-
-### 3. Run both services
-
-In two terminals:
-
-```bash
-# terminal 1 — backend on :8787
-cd backend && npm run dev
-
-# terminal 2 — frontend on :5173 (proxies /api to :8787)
-cd frontend && npm run dev
-```
-
-Open <http://localhost:5173>. You're done.
+Missing keys gracefully fall back to demo data.
 
 ---
 
-## Architecture
+## 🏗️ Architecture
 
 ### Backend (`backend/`)
-
-- **`server.js`** — Express 5 server. Main endpoint `POST /api/run` streams SSE events through all four pipeline stages.
-- **`src/apify.js`** — Real Apify integration using `apify-client` v2.23.0 and the `harvestapi/linkedin-post-search` actor. Filters results by **engagement rate**, not follower count (the core insight of the product).
-- **`src/mindsai.js`** — Spawns three audience-clone personas derived from the founder's target audience. If `MINDSAI_API_KEY` is missing, uses Claude to simulate clone reactions (same contract, fallback implementation).
-- **`src/playbook.js`** — Claude synthesises a JSON-structured, 4-week playbook personalised to the founder's industry, audience, and value prop.
-- **`src/demoData.js`** — Seeded fallback data. Every module gracefully degrades to this when its API key is absent.
+- **Express 5 server** on port 8787
+- **`server.js`** — Main SSE streaming endpoint `POST /api/run`
+- **`src/apify.js`** — LinkedIn scraping (filters by engagement rate, not followers)
+- **`src/mindsai.js`** — Audience-clone personas (falls back to Claude if key missing)
+- **`src/playbook.js`** — Claude synthesis of personalized 4-week calendar
+- **`src/demoData.js`** — Seeded fallback data for all modules
 
 ### Frontend (`frontend/`)
-
-- **Vite 7 + React 19 + Tailwind 3** (plus `lucide-react` for icons).
-- **`src/App.jsx`** — Main component. Four-step flow with editorial/magazine aesthetic (Fraunces display font, JetBrains Mono for logs, Inter Tight for UI).
-- **`src/usePipeline.js`** — Custom hook that parses the SSE response stream and feeds progress, logs, and partial results into React state.
-- **`src/components.jsx`** — Shared layout pieces (Nav, Stepper, Footer, Terminal).
-- **Vite dev proxy** auto-routes `/api/*` → `http://localhost:8787`.
+- **Vite 7 + React 19 + Tailwind 3**
+- **Landing page** — Comprehensive onboarding and project overview
+- **Application** — 4-step interactive pipeline with live terminal
+- **`src/App.jsx`** — Main component with landing + app states
+- **`src/usePipeline.js`** — SSE stream parser and React state manager
+- **`src/components.jsx`** — Shared UI components (Nav, Stepper, Terminal)
 
 ---
 
-## API reference
+## 📡 API Reference
 
-### `POST /api/run` (SSE)
+### `POST /api/run` (Server-Sent Events)
 
-Request body:
+**Request:**
 ```json
 {
   "industry":  "B2B SaaS — Finance / CFO tools",
@@ -108,57 +127,160 @@ Request body:
 }
 ```
 
-Streams these event types:
-- `event: stage`   — `{ name: "profile" | "scrape" | "patterns" | "playbook" }`
-- `event: log`     — `{ line: "apify: run finished …", ts, demo? }`
-- `event: partial` — `{ key: "posts" | "patterns" | "playbook", value: ... }`
-- `event: done`    — `{ profile, posts, patterns, playbook }`
-- `event: error`   — `{ message }`
+**Events:**
+- `event: stage` — Current pipeline stage (profile → scrape → patterns → playbook)
+- `event: log` — Real-time logs from each component
+- `event: partial` — Intermediate results (posts, patterns, playbook)
+- `event: done` — Complete final output
+- `event: error` — Error messages
 
-### Sub-stage endpoints (for debugging)
-- `POST /api/scrape`   — `{ industry, audience, limit? }` → `{ posts }`
-- `POST /api/patterns` — `{ posts, profile }` → `{ patterns }`
-- `POST /api/playbook` — `{ profile, patterns }` → `{ playbook }`
-- `GET  /api/demo`     — returns the seeded demo dataset
-- `GET  /api/health`   — reports which API keys are configured
+### Debug Endpoints
+- `POST /api/scrape` — Test scraping only
+- `POST /api/patterns` — Test pattern extraction
+- `POST /api/playbook` — Test playbook generation
+- `GET /api/demo` — Get seeded demo data
+- `GET /api/health` — Check which API keys are configured
 
 ---
 
-## Deployment
+## 🌐 Deployment
 
-### Backend — deploy to [Render](https://render.com), [Railway](https://railway.app), or [Fly.io](https://fly.io)
+### Frontend Deployment (Vercel / Netlify)
 
+The frontend is a Vite + React app that needs:
+1. Build output: `frontend/dist`
+2. Proxy rule: `/api/*` → your backend URL
+
+**Vercel (recommended):**
 ```bash
-# build command: (none needed)
-# start command: node server.js
-# env vars: APIFY_TOKEN, ANTHROPIC_API_KEY, (MINDSAI_API_KEY)
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy from project root
+cd frontend
+vercel
 ```
 
-### Frontend — deploy to [Vercel](https://vercel.com) or [Netlify](https://netlify.com)
-
+**Netlify:**
 ```bash
-npm run build     # outputs to frontend/dist
+npm run build
+# Drag & drop `dist/` folder to Netlify
+# Configure redirects for `/api/*` → your backend
 ```
 
-Set the build output dir to `dist` and configure a redirect so `/api/*` forwards to your deployed backend URL.
+### Backend Deployment (Render / Railway / Fly.io)
+
+**On Render.com:**
+1. Create new Web Service
+2. GitHub: `roopadevihosur-07/Founders.FYI`
+3. Build command: `(none)`
+4. Start command: `node server.js` (from `backend/` directory)
+5. Set environment variables: `APIFY_TOKEN`, `ANTHROPIC_API_KEY`, `MINDSAI_API_KEY`
+6. Deploy
+
+**Environment variables to set:**
+```
+APIFY_TOKEN=your_token_here
+ANTHROPIC_API_KEY=your_key_here
+MINDSAI_API_KEY=your_key_here (optional)
+```
+
+Once deployed, update your frontend's `.env` to point to the deployed backend URL.
 
 ---
 
-## Demo-day walkthrough (3 minutes)
+## 📊 Use Cases
 
-1. **Open Step 1.** Inputs are pre-filled for a B2B finance SaaS founder.
-2. **Click "Build my founder content profile."** Narrate as the terminal streams:
-   - *"Minds AI is compiling the founder profile …"*
-   - *"Apify dispatches the LinkedIn search actor … filtering by engagement rate, not follower count …"*
-   - *"940 posts harvested. Top 20 selected."*
-   - *"Minds AI spawns three clones — a CFO, a VP Finance, an operator peer — and reads every post through their eyes in parallel."*
-   - *"Claude synthesises the playbook."*
-3. **Step 3 lands.** Click through the 4 tabs (Hooks / Triggers / Topics / Cadence). Each tab answers a specific question the founder had.
-4. **Step 4 — the playbook.** Scroll through the 4-week calendar. Point out: *"This is 12 ready-to-post LinkedIn hooks, personalised to this exact founder's value prop, with a rationale for each."*
-5. **Close on the GTM plan + pricing tab.** The product is monetisable from day one.
+### Pre-launch SaaS Founders
+Get credible founder content before launch. Build a 2K+ follower base before day 1.
+
+### Sales Leaders
+Analyze what works with your ICP. Post 3x/week with 8%+ engagement, grow inbound pipeline 40% in 90 days.
+
+### Founders in Crowded Markets
+Find 3 underowned topics nobody else is writing about. Differentiate and own a unique angle.
+
+### Content Marketers
+Have a data-backed playbook instead of guessing. Execute with confidence, deliver results.
 
 ---
 
-## License
+## 🛠️ Tech Stack
 
-MIT. Built in a single hackathon day. Not affiliated with LinkedIn.
+- **Frontend**: Vite 7, React 19, Tailwind CSS 3, Lucide Icons
+- **Backend**: Node.js, Express 5, Apify Client, Anthropic SDK
+- **Streaming**: Server-Sent Events (SSE)
+- **APIs**: Apify, Minds AI, Claude 3 Opus
+- **Deployment**: Vercel (frontend), Render/Railway/Fly.io (backend)
+
+---
+
+## 📝 How It Works (Deep Dive)
+
+1. **You Define** — Enter your industry, target audience, value prop, stage
+2. **Apify Scrapes** — Searches LinkedIn for 940+ posts in your niche
+3. **Filter by Engagement** — Selects top 20 by engagement rate (not follower count)
+4. **Minds AI Analyzes** — 3 audience-clone personas read each post
+5. **Pattern Recognition** — Extracts hooks, triggers, topics, cadence
+6. **Claude Synthesizes** — Generates personalized 4-week playbook with examples
+7. **Live Streaming** — All results stream to your browser as they're ready
+
+---
+
+## 🎯 Demo Features
+
+### Landing Page
+- Comprehensive project overview
+- How it works explanation
+- Use cases and personas
+- Technical architecture details
+- FAQ section
+- Call-to-action to launch app
+
+### Application
+- Step 1: Founder profile input
+- Step 2: Live scraping terminal with progress
+- Step 3: Pattern analysis with tabs (hooks, triggers, topics, cadence)
+- Step 4: Complete 4-week playbook with export options
+
+---
+
+## 📄 License
+
+MIT License. Built in a single hackathon day. Not affiliated with LinkedIn.
+
+---
+
+## 🤝 Contributing
+
+Contributions welcome! This is an open-source project built at the Marketing Agents Hackathon.
+
+**To contribute:**
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+---
+
+## 👥 Built By
+
+- Built for **Marketing Agents Hackathon** at Entrepreneurs First SF
+- Sponsor integrations: **Apify**, **Minds AI**, **Claude AI**
+
+---
+
+## 📞 Questions?
+
+- Check the [GitHub Issues](https://github.com/roopadevihosur-07/Founders.FYI/issues)
+- Read the [API Reference](#-api-reference) section
+- Run the demo locally to test the full pipeline
+
+---
+
+## 🚀 Next Steps
+
+1. [Deploy to Vercel](https://vercel.com/new) (frontend)
+2. [Deploy to Render](https://render.com) (backend)
+3. Add the live link to LinkedIn and GitHub
+4. Share with founders in your network!

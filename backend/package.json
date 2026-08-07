@@ -1,8 +1,8 @@
 {
-  "name": "viralrx-backend",
+  "name": "founder-fyi-backend",
   "version": "0.1.0",
   "type": "module",
-  "description": "ViralRx backend — Apify + Minds AI + Claude pipeline",
+  "description": "Founder.FYI backend — Apify + Minds AI + Claude pipeline",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

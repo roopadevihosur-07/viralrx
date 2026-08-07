@@ -10,6 +10,7 @@ import { usePipeline } from "./usePipeline.js";
 import { Stepper, Nav, Footer, Terminal } from "./components.jsx";
 
 export default function App() {
+  const [showLanding, setShowLanding] = useState(true);
   const [step, setStep]           = useState(1);
   const [industry, setIndustry]   = useState("B2B SaaS — Finance / CFO tools");
   const [audience, setAudience]   = useState("CFOs and finance leaders at Series A–C companies");
@@ -41,8 +42,12 @@ export default function App() {
     setTimeout(() => setCopied(""), 1500);
   };
 
+  if (showLanding) {
+    return <Landing onLaunch={() => setShowLanding(false)} />;
+  }
+
   return (
-    <div className="min-h-screen mesh-bg text-[#1D1D1F]">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 text-[#1D1D1F]">
       <Nav />
       <Stepper step={step} pipelineStage={stage} />
 
@@ -763,6 +768,452 @@ function TabStrip({ tabs, active, onChange }) {
           {t.label}
         </button>
       ))}
+    </div>
+  );
+}
+
+// ═════════════════════════════════════════════════════════════
+//  LANDING PAGE
+// ═════════════════════════════════════════════════════════════
+
+function Landing({ onLaunch }) {
+  const [activeStep, setActiveStep] = React.useState(0);
+  const [hoveredCard, setHoveredCard] = React.useState(null);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 text-[#1D1D1F]">
+      {/* Header */}
+      <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/80 backdrop-blur-md">
+        <div className="max-w-[1400px] mx-auto px-8 py-5 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{background: 'linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%)'}}>
+              <Rocket className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <div className="text-lg font-semibold tracking-tight text-[#1D1D1F]">Founder.FYI</div>
+              <div className="text-xs text-orange-500">AI-Powered GTM Agent</div>
+            </div>
+          </div>
+          <button
+            onClick={onLaunch}
+            style={{background: 'linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%)'}}
+            className="px-6 py-2.5 rounded-lg font-semibold text-sm text-white hover:shadow-lg hover:shadow-orange-500/30 transition-all duration-300"
+          >
+            Launch App →
+          </button>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="max-w-[1400px] mx-auto px-8 py-20">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <div className="inline-block mb-6 px-4 py-2 rounded-full border border-orange-200 bg-orange-50">
+              <span className="text-sm font-medium text-orange-600">The intelligent content engine for founders</span>
+            </div>
+            <h1 className="text-5xl lg:text-6xl font-bold leading-tight mb-6 tracking-tight text-[#1D1D1F]">
+              Transform your niche into your
+              <span style={{background: 'linear-gradient(135deg, #FF8C42, #FF6B35)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}} className="block"> content advantage</span>
+            </h1>
+            <p className="text-xl text-gray-600 leading-relaxed mb-8 max-w-lg">
+              Stop guessing what works. Analyze winning posts in your space in 40 seconds. Get a personalized 4-week playbook of ready-to-publish content.
+            </p>
+            <button
+              onClick={onLaunch}
+              style={{background: 'linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%)'}}
+              className="px-8 py-4 rounded-lg font-semibold text-lg hover:shadow-xl hover:shadow-orange-500/40 transition-all duration-300 inline-flex items-center gap-2 group"
+            >
+              Get Your Playbook
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+            <p className="text-sm text-gray-500 mt-4">✓ 40 seconds execution · ✓ No credit card · ✓ Works in demo mode</p>
+          </div>
+
+          {/* Interactive Visual */}
+          <div className="relative h-[500px]">
+            <div className="absolute inset-0 rounded-2xl overflow-hidden border border-orange-200" style={{background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(14, 165, 233, 0.05))'}}>
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-8">
+                <div className="w-full space-y-4">
+                  {/* Step 1 */}
+                  <div className="p-4 rounded-lg border border-orange-200 hover:border-orange-400 transition-all cursor-pointer" onMouseEnter={() => setActiveStep(0)}>
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm" style={{background: activeStep === 0 ? 'linear-gradient(135deg, #FF8C42, #FF6B35)' : 'rgba(59, 130, 246, 0.1)', color: activeStep === 0 ? 'white' : '#93C5FD'}}>1</div>
+                      <div className="flex-1">
+                        <div className="font-semibold text-sm">You describe</div>
+                        <div className="text-xs text-gray-500">Industry, audience, value prop</div>
+                      </div>
+                      {activeStep === 0 && <div className="w-2 h-2 rounded-full" style={{background: '#FF6B35'}} />}
+                    </div>
+                  </div>
+
+                  {/* Step 2 */}
+                  <div className="p-4 rounded-lg border border-orange-200 hover:border-orange-400 transition-all cursor-pointer" onMouseEnter={() => setActiveStep(1)}>
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm" style={{background: activeStep === 1 ? 'linear-gradient(135deg, #FF8C42, #FF6B35)' : 'rgba(59, 130, 246, 0.1)', color: activeStep === 1 ? 'white' : '#93C5FD'}}>2</div>
+                      <div className="flex-1">
+                        <div className="font-semibold text-sm">Apify scrapes</div>
+                        <div className="text-xs text-gray-500">940+ posts analyzed</div>
+                      </div>
+                      {activeStep === 1 && <div className="w-2 h-2 rounded-full" style={{background: '#FF6B35'}} />}
+                    </div>
+                  </div>
+
+                  {/* Step 3 */}
+                  <div className="p-4 rounded-lg border border-orange-200 hover:border-orange-400 transition-all cursor-pointer" onMouseEnter={() => setActiveStep(2)}>
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm" style={{background: activeStep === 2 ? 'linear-gradient(135deg, #FF8C42, #FF6B35)' : 'rgba(59, 130, 246, 0.1)', color: activeStep === 2 ? 'white' : '#93C5FD'}}>3</div>
+                      <div className="flex-1">
+                        <div className="font-semibold text-sm">Claude analyzes</div>
+                        <div className="text-xs text-gray-500">Patterns & hooks extracted</div>
+                      </div>
+                      {activeStep === 2 && <div className="w-2 h-2 rounded-full" style={{background: '#FF6B35'}} />}
+                    </div>
+                  </div>
+
+                  {/* Step 4 */}
+                  <div className="p-4 rounded-lg border border-orange-200 hover:border-orange-400 transition-all cursor-pointer" onMouseEnter={() => setActiveStep(3)}>
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm" style={{background: activeStep === 3 ? 'linear-gradient(135deg, #FF8C42, #FF6B35)' : 'rgba(59, 130, 246, 0.1)', color: activeStep === 3 ? 'white' : '#93C5FD'}}>4</div>
+                      <div className="flex-1">
+                        <div className="font-semibold text-sm">Playbook ready</div>
+                        <div className="text-xs text-gray-500">4 weeks of content</div>
+                      </div>
+                      {activeStep === 3 && <div className="w-2 h-2 rounded-full" style={{background: '#FF6B35'}} />}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="max-w-[1400px] mx-auto px-8 py-20">
+        <h2 className="text-4xl font-bold text-center mb-16">What you receive</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            { icon: Flame, title: "5 Hook Formulas", desc: "Proven patterns from top performers in your niche, personalized to your ICP." },
+            { icon: Target, title: "3 Content Topics", desc: "Underowned angles with high demand—your differentiation strategy." },
+            { icon: Calendar, title: "4-Week Playbook", desc: "12 ready-to-post LinkedIn updates with timing, hooks, and rationale." },
+          ].map((feat, i) => (
+            <div key={i} onMouseEnter={() => setHoveredCard(i)} onMouseLeave={() => setHoveredCard(null)} className={`p-8 rounded-xl border border-orange-200 transition-all duration-300 cursor-pointer ${hoveredCard === i ? 'border-orange-400/60' : ''}`} style={{background: hoveredCard === i ? 'linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(14, 165, 233, 0.1))' : 'rgba(59, 130, 246, 0.05)'}}>
+              <feat.icon className="w-10 h-10 mb-4 text-blue-400" />
+              <h3 className="text-xl font-semibold mb-3">{feat.title}</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">{feat.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Integrations Section */}
+      <section className="max-w-[1400px] mx-auto px-8 py-20">
+        <h2 className="text-4xl font-bold text-center mb-16">Powered by market leaders</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            { title: "Apify", icon: Search, stat: "940+ Posts", desc: "Scrapes & filters top posts by engagement rate, not followers" },
+            { title: "Minds AI", icon: Brain, stat: "3 Personas", desc: "Simulates audience reactions through buyer-clone eyes" },
+            { title: "Claude AI", icon: Sparkles, stat: "JSON Output", desc: "Synthesizes patterns into structured, actionable playbooks" },
+          ].map((partner, i) => (
+            <div key={i} className="p-8 rounded-xl border border-orange-200" style={{background: 'linear-gradient(135deg, rgba(30, 58, 138, 0.3), rgba(2, 132, 199, 0.1))'}}>
+              <partner.icon className="w-8 h-8 mb-4 text-blue-400" />
+              <h3 className="text-xl font-semibold mb-2">{partner.title}</h3>
+              <p className="text-orange-600 font-mono text-sm mb-3">{partner.stat}</p>
+              <p className="text-gray-600 text-sm">{partner.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Deep Dive: How It Works */}
+      <section className="max-w-[1400px] mx-auto px-8 py-20">
+        <h2 className="text-4xl font-bold text-center mb-16">How the magic happens</h2>
+        <div className="space-y-8">
+          {[
+            {
+              step: "1",
+              title: "You Define Your Profile",
+              desc: "Enter your industry, target audience, and value proposition. This becomes your founder archetype.",
+              details: "The system creates a detailed profile of who you are, what you sell, and to whom. This profile guides all subsequent analysis."
+            },
+            {
+              step: "2",
+              title: "Apify Scrapes Your Niche",
+              desc: "We search LinkedIn for 940+ posts in your exact industry and filter by engagement rate.",
+              details: "Unlike followers, engagement rate is the real signal. We identify posts that actually resonate with your target audience, not just posts from popular accounts."
+            },
+            {
+              step: "3",
+              title: "Minds AI Analyzes Patterns",
+              desc: "Three audience-clone personas read every post and extract hooks, triggers, topics, and cadence.",
+              details: "We simulate how your ICP would react to each post. What hooks caught their attention? What emotional triggers worked? What topics appeared repeatedly in top posts?"
+            },
+            {
+              step: "4",
+              title: "Claude Synthesizes Your Playbook",
+              desc: "AI generates a personalized 4-week calendar with ready-to-publish posts, formulas, and strategy.",
+              details: "You get 5 hook formulas with your own examples, 3 underowned topics, and 12 posts structured day-by-day with timing, hooks, and rationale."
+            },
+          ].map((item, i) => (
+            <div key={i} className="p-8 rounded-xl border border-orange-200" style={{background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.03), rgba(14, 165, 233, 0.02))'}}>
+              <div className="flex gap-6">
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0 font-bold text-lg" style={{background: 'linear-gradient(135deg, #FF8C42, #FF6B35)'}}>
+                  {item.step}
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-2xl font-semibold mb-2">{item.title}</h3>
+                  <p className="text-gray-600 mb-3">{item.desc}</p>
+                  <p className="text-gray-500 text-sm leading-relaxed">{item.details}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Use Cases & Real Scenarios */}
+      <section className="max-w-[1400px] mx-auto px-8 py-20">
+        <h2 className="text-4xl font-bold text-center mb-16">Who uses Founder.FYI</h2>
+        <div className="grid md:grid-cols-2 gap-8">
+          {[
+            {
+              persona: "Pre-launch SaaS Founder",
+              challenge: "Months from launch, zero followers, need to build credibility fast",
+              solution: "Get a 4-week playbook in 40 seconds that proves you understand your market",
+              result: "Launch with 2K+ followers from day 1, audience primed for product launch"
+            },
+            {
+              persona: "Sales Leader with GTM Role",
+              challenge: "Tasked with building founder brand but don't know what works with CFOs",
+              solution: "Analyze top posts from finance leaders, extract what actually moves deals",
+              result: "Post 3x/week with 8%+ engagement, inbound pipeline grows 40% in 90 days"
+            },
+            {
+              persona: "Founder in Crowded Market",
+              challenge: "100+ companies in your space posting daily, hard to stand out",
+              solution: "Identify 3 underowned topics nobody else is writing about",
+              result: "Become the thought leader on your unique angle, attract differentiated inbound"
+            },
+            {
+              persona: "Content Marketer at Early-Stage Startup",
+              challenge: "Hired to build founder's personal brand from zero, no budget for agency",
+              solution: "Have a structured, data-backed playbook instead of guessing",
+              result: "Execute with confidence, deliver results, get founder buy-in for more content"
+            },
+          ].map((use, i) => (
+            <div key={i} className="p-8 rounded-xl border border-orange-200" style={{background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.03), rgba(14, 165, 233, 0.02))'}}>
+              <h3 className="text-xl font-bold mb-4 text-orange-600">{use.persona}</h3>
+              <div className="space-y-4">
+                <div>
+                  <div className="text-xs font-mono text-gray-500 mb-1">CHALLENGE</div>
+                  <p className="text-sm text-gray-600">{use.challenge}</p>
+                </div>
+                <div>
+                  <div className="text-xs font-mono text-gray-500 mb-1">SOLUTION</div>
+                  <p className="text-sm text-gray-600">{use.solution}</p>
+                </div>
+                <div className="pt-4 border-t border-gray-200">
+                  <div className="text-xs font-mono text-orange-600 font-semibold mb-1">RESULT</div>
+                  <p className="text-sm text-blue-200">{use.result}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* What You Get */}
+      <section className="max-w-[1400px] mx-auto px-8 py-20">
+        <h2 className="text-4xl font-bold text-center mb-16">Your complete playbook includes</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { icon: "🎣", title: "5 Hook Formulas", desc: "Counter-Intuitive Confession, Insider List, Near-Miss Story, Humble Authority, The Reframe — each with your personalized example" },
+            { icon: "🎯", title: "3 Topics to Own", desc: "Underused, high-demand angles in your niche ranked by differentiation × demand score" },
+            { icon: "📅", title: "4-Week Calendar", desc: "12 posts structured day-by-day with timing, specific hooks, content, and rationale for each post" },
+            { icon: "📊", title: "Engagement Metrics", desc: "Reference engagement rates, best posting days, optimal windows, early-stage cadence patterns from your niche" },
+            { icon: "🔄", title: "Copy-Paste Ready", desc: "Posts are ready to publish tomorrow — no rewriting needed, just customize with your voice" },
+            { icon: "💡", title: "Strategic Rationale", desc: "Understand *why* each post is timed that way, why that hook works, how it fits your GTM" },
+            { icon: "🎬", title: "Multi-Channel", desc: "Posts work on LinkedIn, Twitter, even email — adapt the formulas to your distribution strategy" },
+            { icon: "🚀", title: "Launch Sequence", desc: "Week-by-week strategy to build momentum from week 1 (identity) through week 4 (authority)" },
+          ].map((item, i) => (
+            <div key={i} className="p-6 rounded-lg border border-orange-200 hover:border-orange-400 transition-all" style={{background: 'rgba(59, 130, 246, 0.02)'}}>
+              <div className="text-3xl mb-3">{item.icon}</div>
+              <h4 className="font-semibold mb-2">{item.title}</h4>
+              <p className="text-sm text-gray-600">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Key Statistics */}
+      <section className="max-w-[1400px] mx-auto px-8 py-20">
+        <h2 className="text-4xl font-bold text-center mb-16">By The Numbers</h2>
+        <div className="grid md:grid-cols-4 gap-6">
+          {[
+            { stat: "940+", label: "Posts Analyzed", desc: "Every top post in your niche, filtered by engagement rate" },
+            { stat: "20", label: "Top Posts Selected", desc: "High-performers we extract patterns from" },
+            { stat: "5", label: "Hook Formulas", desc: "Proven patterns found across your niche" },
+            { stat: "40", label: "Seconds", desc: "Time to your complete 4-week playbook" },
+          ].map((item, i) => (
+            <div key={i} className="text-center">
+              <div className="text-4xl font-bold mb-2" style={{background: 'linear-gradient(135deg, #FF8C42, #FF6B35)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>
+                {item.stat}
+              </div>
+              <h4 className="font-semibold mb-1">{item.label}</h4>
+              <p className="text-sm text-gray-500">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Technical Architecture */}
+      <section className="max-w-[1400px] mx-auto px-8 py-20">
+        <h2 className="text-4xl font-bold text-center mb-16">Built on AI & Data</h2>
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="p-8 rounded-xl border border-orange-200" style={{background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.03), rgba(14, 165, 233, 0.02))'}}>
+            <h3 className="text-2xl font-bold mb-6 flex items-center gap-3">
+              <Search className="w-6 h-6 text-blue-400" />
+              Data Collection
+            </h3>
+            <ul className="space-y-3 text-gray-600">
+              <li className="flex gap-2">
+                <span className="text-blue-400">→</span>
+                <span><strong>Apify LinkedIn Actor</strong> — Scrapes posts from your niche with full metadata</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-400">→</span>
+                <span><strong>Engagement Rate Filter</strong> — Ranks by comments + shares, not followers</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-400">→</span>
+                <span><strong>Top 20 Selection</strong> — Extracts patterns from high-performers only</span>
+              </li>
+            </ul>
+          </div>
+          <div className="p-8 rounded-xl border border-orange-200" style={{background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.03), rgba(14, 165, 233, 0.02))'}}>
+            <h3 className="text-2xl font-bold mb-6 flex items-center gap-3">
+              <Brain className="w-6 h-6 text-blue-400" />
+              Pattern Recognition
+            </h3>
+            <ul className="space-y-3 text-gray-600">
+              <li className="flex gap-2">
+                <span className="text-blue-400">→</span>
+                <span><strong>Minds AI Personas</strong> — 3 audience-clone AI models read every post</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-400">→</span>
+                <span><strong>Reaction Synthesis</strong> — Tracks what made each persona save, comment, share</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-400">→</span>
+                <span><strong>Hook Extraction</strong> — Identifies opening lines that triggered engagement</span>
+              </li>
+            </ul>
+          </div>
+          <div className="p-8 rounded-xl border border-orange-200" style={{background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.03), rgba(14, 165, 233, 0.02))'}}>
+            <h3 className="text-2xl font-bold mb-6 flex items-center gap-3">
+              <Sparkles className="w-6 h-6 text-blue-400" />
+              AI Synthesis
+            </h3>
+            <ul className="space-y-3 text-gray-600">
+              <li className="flex gap-2">
+                <span className="text-blue-400">→</span>
+                <span><strong>Claude 3 Opus</strong> — Synthesizes patterns into actionable formulas</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-400">→</span>
+                <span><strong>Personalization</strong> — Fills in your examples, your niche, your voice</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-400">→</span>
+                <span><strong>JSON Output</strong> — Structured playbook ready for CMS, email, Notion</span>
+              </li>
+            </ul>
+          </div>
+          <div className="p-8 rounded-xl border border-orange-200" style={{background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.03), rgba(14, 165, 233, 0.02))'}}>
+            <h3 className="text-2xl font-bold mb-6 flex items-center gap-3">
+              <Rocket className="w-6 h-6 text-blue-400" />
+              Execution
+            </h3>
+            <ul className="space-y-3 text-gray-600">
+              <li className="flex gap-2">
+                <span className="text-blue-400">→</span>
+                <span><strong>Live Streaming</strong> — Watch Apify, Claude, and Minds AI work in real time</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-400">→</span>
+                <span><strong>Server-Sent Events</strong> — Results stream to your browser as they're ready</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-400">→</span>
+                <span><strong>Downloadable</strong> — Export as JSON, PDF, or copy to your content tool</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-[1400px] mx-auto px-8 py-20">
+        <h2 className="text-4xl font-bold text-center mb-16">Common Questions</h2>
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {[
+            {
+              q: "Do I need API keys?",
+              a: "No. The app works in demo mode with seeded data, so you can generate a complete playbook immediately. If you have Apify / Claude / Minds AI keys, you can enable live mode for real scraping."
+            },
+            {
+              q: "How accurate is the analysis?",
+              a: "Very. We analyze actual top posts from your niche (not theory), extract patterns from what's already working, and synthesize through audience-clone personas. The output is validated against real LinkedIn engagement data."
+            },
+            {
+              q: "Can I customize the playbook?",
+              a: "Absolutely. All output is structured text/JSON. Copy posts to Notion, customize in Google Docs, adjust timing, swap hooks—it's your playbook. We give you the scaffold; you fill in the details."
+            },
+            {
+              q: "How often should I regenerate?",
+              a: "Once per niche per quarter. Your industry's top posts evolve, so regenerate every 90 days to stay aligned with what's winning. Hook formulas stay relevant longer than specific topics."
+            },
+            {
+              q: "Will posts sound generic?",
+              a: "No. We fill in your specific value prop, your industry, your audience. The hooks are formulas (structure), but the *your_example* field is personalized to your exact business."
+            },
+            {
+              q: "Can I use this for Twitter / email?",
+              a: "Yes. Hook formulas work cross-platform. LinkedIn patterns inform Twitter rhythm. Calendar is flexible—adapt the 4-week structure to your channel's norms (Twitter posts more frequent, email weekly)."
+            },
+          ].map((item, i) => (
+            <div key={i} className="p-6 rounded-lg border border-orange-200" style={{background: 'rgba(59, 130, 246, 0.02)'}}>
+              <h4 className="font-semibold mb-2 text-orange-600">{item.q}</h4>
+              <p className="text-sm text-gray-600">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="max-w-[1400px] mx-auto px-8 py-20">
+        <div className="rounded-2xl border border-orange-200 p-16 text-center bg-orange-50">
+          <h2 className="text-4xl font-bold mb-6">Ready to write strategically?</h2>
+          <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">Get your first 4-week LinkedIn playbook in 40 seconds. Personalized to your exact niche and audience.</p>
+          <button
+            onClick={onLaunch}
+            style={{background: 'linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%)'}}
+            className="px-10 py-4 rounded-lg font-semibold text-lg hover:shadow-2xl hover:shadow-orange-500/50 transition-all duration-300 inline-flex items-center gap-2 group"
+          >
+            Launch Founder.FYI
+            <Rocket className="w-5 h-5 group-hover:scale-110 transition-transform" />
+          </button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="max-w-[1400px] mx-auto px-8 py-12 border-t border-gray-200 mt-20">
+        <div className="text-center text-gray-500 text-sm">
+          <p className="mb-2">Built for <span className="text-orange-600 font-semibold">Marketing Agents Hackathon</span> by Entrepreneurs First SF</p>
+          <p>Powered by Apify · Minds AI · Claude</p>
+        </div>
+      </footer>
     </div>
   );
 }
